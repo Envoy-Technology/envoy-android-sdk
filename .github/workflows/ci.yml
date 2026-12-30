@@ -1,0 +1,40 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Unit tests
+            tasks: :androidsdk:testDebugUnitTest
+          - name: Lint
+            tasks: :androidsdk:lintRelease
+          # The sample app is minified, as partners' release builds are.
+          - name: Publication and minified sample app
+            tasks: :androidsdk:publishReleasePublicationToMavenLocal :app:assembleRelease
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: ./gradlew --console=plain ${{ matrix.tasks }}
+        env:
+          # Not a real key. With an empty one `init` always throws, and R8 strips the SDK as dead code.
+          API_KEY: ci-dummy-key

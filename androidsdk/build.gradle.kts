@@ -45,8 +45,6 @@ kotlin {
 dependencies {
 
     implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("com.google.android.material:material:1.14.0")
     // App foreground/background state for the deferred-link check
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")
     // ComponentActivity and LifecycleOwner in the screenshot sharing API
@@ -55,7 +53,7 @@ dependencies {
     // retrofit
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
-    implementation("com.squareup.okhttp3:logging-interceptor:5.5.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")

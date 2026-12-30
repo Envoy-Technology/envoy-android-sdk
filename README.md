@@ -8,6 +8,7 @@ Envoy Android SDK lets users of your Android app share your content as gift link
 ### Requirements
 * minSdk: 26 (Android 8.0)
 * compileSdk: 37 or later
+* Kotlin: 2.3 or later (the SDK is compiled with Kotlin 2.4)
 
 ### Integration
 
@@ -28,11 +29,13 @@ In the app module's `build.gradle.kts`, add the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.Envoy-Technology:envoy-android-sdk:1.2.0") // replace "1.2.0" with the version you want to include
+    implementation("com.github.Envoy-Technology:envoy-android-sdk:1.2.1") // replace "1.2.1" with the version you want to include
 }
 ```
 
 > **Upgrading from 1.0.16 or earlier:** the repository was renamed from `android-sdk` to `envoy-android-sdk`, so the dependency is now `com.github.Envoy-Technology:envoy-android-sdk`. Versions up to 1.0.16 stay available as `com.github.Envoy-Technology:android-sdk`. Nothing else changes: the package is still `com.envoy.androidsdk`.
+
+> **Upgrading from 1.2.0 or earlier:** the SDK no longer logs its requests to logcat; earlier versions logged them in release builds too, including your API key. It also no longer brings in `androidx.appcompat` and `com.google.android.material`: if your app uses them without declaring them, add them to your own dependencies.
 
 ### Android manifest
 
